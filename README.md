@@ -1,5 +1,5 @@
 # Campus Parking Management System: Phase 3 prototype in C++17
-## Requirement 1: Object-Oriented architecture with MVC
+## Point 1: Object-oriented architecture with MVC
 
 Build and run (g++ 9+ or any C++17 compiler):
 
@@ -91,7 +91,7 @@ code and are covered by published test vectors and compiler warnings (`tests/aut
 | `snprintf` varargs and C arrays | `zeroPad()`, `std::string_view` |
 
 Judged and left as they are (with the reason): `Registry<T>` is shared static state (I.2) but is the documented
-stand-in for requirement 3; the same-type constructor parameters (name, username) cannot be made safe in C++17
+stand-in for point 3; the same-type constructor parameters (name, username) cannot be made safe in C++17
 because fields cannot be named at the call site; "can be static" warnings are class diagram operations kept as
 members; no login lockout and no username/phone format rules, because Phase 1 asks for neither.
 
@@ -115,15 +115,15 @@ Data is saved in one local SQLite file (`include/campus/storage.h`, `src/storage
 
 Phase 1 gives no permit prices or permit lengths. `include/campus/config.h` holds **placeholder** values (marked PLACEHOLDER). Replace them with your real values; nothing else changes. The visitor fee rule is the real Phase 1 rule.
 
-## 8. Not in this requirement
+## 8. Where the other points are
 
-Requirement 5 (manual tests and the full automated test suite; `tests/automated/point1_regression.cpp` is only the guard for the fixes above) and 6 (code quality review) build on this structure.
+Point 4 (manual testing) is section 6e. Point 5 (automated tests) and point 6 (code quality) are the two sections near the end of this file. `tests/automated/point1_regression.cpp` is only the guard for the point 1 fixes above.
 
-## Acceptance tests
+## Point 5: automated and acceptance tests
 
 `tests/automated/point5_acceptance_tests.cpp` runs AT-01 to AT-36 of the Phase 2 plan with the plan's own data (120 checks). Three places where the plan and the Phase 1 rules disagree are listed as GAP lines, not hidden. See `docs/ACCEPTANCE_TESTS.md`.
 
-## Code quality
+## Point 6: code quality
 
 Rules, tools run and what point 6 changed: `docs/CODE_QUALITY.md`.
 
