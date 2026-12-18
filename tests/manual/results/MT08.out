@@ -1,0 +1,70 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT08: UC-02 cash cannot be paid online
+> # EXPECT: Cash payment refused in the app; permit stays unpaid
+> register student sara sara-pass1 20240001 abc_1234
+
+== Account created ==
+  Student: sara (university ID 20240001)
+  Username: sara   Status: ACTIVE
+  Vehicles: ABC 1234 [PENDING]
+> login admin01 admin-pass1
+
+== Welcome Dina Admin (Administrator) ==
+  Review permit applications
+  Review vehicle requests
+  Review violations
+  Suspend or revoke permits
+  Manage parking zones
+  Generate reports
+  Issue guest permits
+  Record offline payments
+> decide-car sara accept
+
+== Car decision ==
+  ABC 1234 -> APPROVED
+> login sara sara-pass1
+
+== Welcome sara (Student) ==
+  Register vehicle
+  Apply for permit
+  Renew permit
+  View free slots
+  Show my QR code
+  View violations
+  View notifications
+> apply semester
+
+== Permit application ==
+  #1 NEW SEMESTER -> PENDING
+> login admin01 admin-pass1
+
+== Welcome Dina Admin (Administrator) ==
+  Review permit applications
+  Review vehicle requests
+  Review violations
+  Suspend or revoke permits
+  Manage parking zones
+  Generate reports
+  Issue guest permits
+  Record offline payments
+> review-permit sara
+
+== Permit P-00001 ==
+  Status: PENDING   Fee: 1000 EGP
+  Valid 2026-12-17 to 2027-04-16
+> login sara sara-pass1
+
+== Welcome sara (Student) ==
+  Register vehicle
+  Apply for permit
+  Renew permit
+  View free slots
+  Show my QR code
+  View violations
+  View notifications
+> pay-permit cash
+  [!] cash is paid face to face to the administrator
+> permit-status sara
+  P-00001 PENDING
+> 

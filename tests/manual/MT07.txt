@@ -1,0 +1,12 @@
+# MT07: UC-02 permit flow: apply, admin approves, student pays
+# EXPECT: Permit ACTIVE after payment
+register student sara sara-pass1 20240001 abc_1234
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+apply semester
+login admin01 admin-pass1
+review-permit sara
+login sara sara-pass1
+pay-permit fawry
+permit-status sara

@@ -1,0 +1,9 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT02: UC-01 unknown university ID
+> # EXPECT: Registration refused; no account
+> register student ghost ghost-pass1 99999999 abc_1234
+  [!] Verification failed: check your details or contact the Administrator.
+> login ghost ghost-pass1
+  [!] Incorrect username or password.
+> 

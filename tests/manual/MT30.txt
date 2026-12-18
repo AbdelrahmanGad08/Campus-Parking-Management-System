@@ -1,0 +1,12 @@
+# MT30: Persistence: save, reload, log in with the old password
+# EXPECT: After load the student is back and the old password works
+register student sara sara-pass1 20240001 abc_1234
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+login admin01 admin-pass1
+save
+load
+login sara sara-pass1
+notifications
+register student omar omar-pass1 20240002 xyz_999

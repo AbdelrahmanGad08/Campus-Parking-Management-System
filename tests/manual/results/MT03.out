@@ -1,0 +1,9 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT03: UC-01 weak password
+> # EXPECT: Registration refused (password too short / needs a letter and a digit)
+> register student weak abc 20240001 abc_1234
+  [!] the password must have at least 8 characters
+> register student weak2 onlyletters 20240001 abc_1234
+  [!] the password needs at least one letter and one digit
+> 

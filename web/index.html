@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14305c">
+  <title>Cairo University Campus Parking</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Cairo University Campus Parking</h1>
+    <div class="top-right">
+    <button id="themeButton" type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"></button>
+    <div id="who" class="who" hidden>
+      <button id="bellButton" type="button" class="bell" aria-label="Notifications" aria-expanded="false" aria-controls="notifyPanel">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 22a2.4 2.4 0 0 0 2.4-2.4h-4.8A2.4 2.4 0 0 0 12 22Zm7-6.2V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v4.8l-1.7 1.7a.8.8 0 0 0 .6 1.4h16.2a.8.8 0 0 0 .6-1.4L19 15.8Z"/></svg>
+        <span id="bellBadge" class="bell-badge" hidden>0</span>
+      </button>
+      <span id="avatar" class="avatar" aria-hidden="true"></span>
+      <span id="whoText" class="who-text"></span>
+      <button id="logoutButton" type="button" class="ghost">Log out</button>
+    </div>
+    </div>
+  </header>
+  <section id="notifyPanel" class="notify-panel" aria-label="Notifications" hidden>
+    <h2>Notifications</h2>
+    <ul id="notifyList"></ul>
+  </section>
+  <div id="campusBar" class="campus-bar" hidden></div>
+  <nav id="tabs" class="tabs" aria-label="Sections" hidden></nav>
+  <main id="main"></main>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

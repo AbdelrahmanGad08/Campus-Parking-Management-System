@@ -1,0 +1,23 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT05: UC-01 login: wrong password and lockout
+> # EXPECT: Wrong password refused; after 5 failures the account is locked and even the right password is refused
+> register student sara sara-pass1 20240001 abc_1234
+
+== Account created ==
+  Student: sara (university ID 20240001)
+  Username: sara   Status: ACTIVE
+  Vehicles: ABC 1234 [PENDING]
+> login sara wrong1
+  [!] Incorrect username or password.
+> login sara wrong2
+  [!] Incorrect username or password.
+> login sara wrong3
+  [!] Incorrect username or password.
+> login sara wrong4
+  [!] Incorrect username or password.
+> login sara wrong5
+  [!] Incorrect username or password.
+> login sara sara-pass1
+  [!] Incorrect username or password.
+> 

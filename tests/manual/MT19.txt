@@ -1,0 +1,8 @@
+# MT19: UC-07 guest with a second and third car
+# EXPECT: Limit is 1 car for this permit: the second car is refused
+login admin01 admin-pass1
+guest-issue Kareem_Adel 29001011234567 Building_works
+guest-send
+login guard01 guard-pass1
+guest-enter 29001011234567 GST_11
+guest-enter 29001011234567 GST_22

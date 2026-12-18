@@ -1,0 +1,9 @@
+# MT05: UC-01 login: wrong password and lockout
+# EXPECT: Wrong password refused; after 5 failures the account is locked and even the right password is refused
+register student sara sara-pass1 20240001 abc_1234
+login sara wrong1
+login sara wrong2
+login sara wrong3
+login sara wrong4
+login sara wrong5
+login sara sara-pass1

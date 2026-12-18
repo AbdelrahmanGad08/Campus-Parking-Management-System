@@ -1,0 +1,6 @@
+# MT15: UC-05/06 visitor stays 16 min
+# EXPECT: Fee 30 EGP
+login guard01 guard-pass1
+visitor-enter 29001011234567 VIS_100
+wait 16
+visitor-leave 1 cash

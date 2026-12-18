@@ -1,0 +1,81 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT26: Zones: free slots and the reserved slots rule
+> # EXPECT: Student sees fewer free slots than the zone has when buildings are near (2 slots kept for professors); camera marks a slot occupied
+> register student sara sara-pass1 20240001 abc_1234
+
+== Account created ==
+  Student: sara (university ID 20240001)
+  Username: sara   Status: ACTIVE
+  Vehicles: ABC 1234 [PENDING]
+> login admin01 admin-pass1
+
+== Welcome Dina Admin (Administrator) ==
+  Review permit applications
+  Review vehicle requests
+  Review violations
+  Suspend or revoke permits
+  Manage parking zones
+  Generate reports
+  Issue guest permits
+  Record offline payments
+> decide-car sara accept
+
+== Car decision ==
+  ABC 1234 -> APPROVED
+> login sara sara-pass1
+
+== Welcome sara (Student) ==
+  Register vehicle
+  Apply for permit
+  Renew permit
+  View free slots
+  Show my QR code
+  View violations
+  View notifications
+> login admin01 admin-pass1
+
+== Welcome Dina Admin (Administrator) ==
+  Review permit applications
+  Review vehicle requests
+  Review violations
+  Suspend or revoke permits
+  Manage parking zones
+  Generate reports
+  Issue guest permits
+  Record offline payments
+> zone Zone_A 4 student Library
+
+== Zone Zone A ==
+  Capacity 4   for STUDENT
+  Near: Library
+> login sara sara-pass1
+
+== Welcome sara (Student) ==
+  Register vehicle
+  Apply for permit
+  Renew permit
+  View free slots
+  Show my QR code
+  View violations
+  View notifications
+> free-slots
+
+== Free slots ==
+  Free: Zone A-1
+  Free: Zone A-2
+  Campus counter: 5 free
+> closest Library
+
+== Closest free slot ==
+  Zone A-1
+> camera 1 1
+
+== Camera update ==
+  Slot Zone A-1 is now occupied
+> free-slots
+
+== Free slots ==
+  Free: Zone A-2
+  Campus counter: 5 free
+> 

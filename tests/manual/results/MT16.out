@@ -1,0 +1,42 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT16: UC-05/06 visitor stays 24 and 25 min
+> # EXPECT: 24 min = 30 EGP, 25 min = 45 EGP (Phase 1 rule)
+> login guard01 guard-pass1
+
+== Welcome Gamal Guard (Security Guard) ==
+  Scan QR code
+  Authorize entry or exit
+  Register visitor
+  Verify authorized guest
+  Send violation request
+  Record visitor payment
+> visitor-enter 29001011234567 VIS_100
+
+== Visitor ticket printed ==
+  Code 1C3101F780EE   plate VIS 100   passengers 0
+  session #1 opened
+> wait 24
+  24 minutes pass
+> visitor-leave 1 cash
+
+== Stay fee ==
+  24 min -> 30 EGP
+
+== Visitor left ==
+  Paid 30 EGP, gate open, free slots now: 5
+> visitor-enter 29001011234568 VIS_200
+
+== Visitor ticket printed ==
+  Code A026EEC34FB4   plate VIS 200   passengers 0
+  session #2 opened
+> wait 25
+  25 minutes pass
+> visitor-leave 2 cash
+
+== Stay fee ==
+  25 min -> 45 EGP
+
+== Visitor left ==
+  Paid 45 EGP, gate open, free slots now: 5
+> 

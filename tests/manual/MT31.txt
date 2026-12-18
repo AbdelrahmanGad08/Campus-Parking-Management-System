@@ -1,0 +1,6 @@
+# MT31: UC-05/06 visitor stays exactly 15 minutes
+# EXPECT: Free: the first 15 minutes cost nothing
+login guard01 guard-pass1
+visitor-enter 29001011234567 VIS_100
+wait 15
+visitor-leave 1 cash

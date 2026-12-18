@@ -1,0 +1,43 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT19: UC-07 guest with a second and third car
+> # EXPECT: Limit is 1 car for this permit: the second car is refused
+> login admin01 admin-pass1
+
+== Welcome Dina Admin (Administrator) ==
+  Review permit applications
+  Review vehicle requests
+  Review violations
+  Suspend or revoke permits
+  Manage parking zones
+  Generate reports
+  Issue guest permits
+  Record offline payments
+> guest-issue Kareem_Adel 29001011234567 Building_works
+
+== Guest permit 4389706541 ==
+  Kareem Adel   reason: Building works
+  Valid until 2027-02-15   vehicles: 1
+  guest ready
+> guest-send
+
+== Guest sent ==
+  Kareem Adel is now on the list of guard guard01
+> login guard01 guard-pass1
+
+== Welcome Gamal Guard (Security Guard) ==
+  Scan QR code
+  Authorize entry or exit
+  Register visitor
+  Verify authorized guest
+  Send violation request
+  Record visitor payment
+> guest-enter 29001011234567 GST_11
+
+== Guest at the gate ==
+  Name: Kareem Adel   National ID: 29001011234567
+  Photo: photo.jpg   Plate: GST 11
+  OPEN   free slots now: 4
+> guest-enter 29001011234567 GST_22
+  [!] The permit allows only 1 vehicle(s).
+> 

@@ -1,0 +1,4 @@
+# MT02: UC-01 unknown university ID
+# EXPECT: Registration refused; no account
+register student ghost ghost-pass1 99999999 abc_1234
+login ghost ghost-pass1

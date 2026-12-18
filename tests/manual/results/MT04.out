@@ -1,0 +1,13 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT04: UC-01 duplicate username
+> # EXPECT: Second registration refused
+> register student sara sara-pass1 20240001 abc_1234
+
+== Account created ==
+  Student: sara (university ID 20240001)
+  Username: sara   Status: ACTIVE
+  Vehicles: ABC 1234 [PENDING]
+> register student sara sara-pass2 20240002 xyz_999
+  [!] This username is already taken. Please choose another.
+> 

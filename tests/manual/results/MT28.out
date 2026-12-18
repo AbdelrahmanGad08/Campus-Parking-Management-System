@@ -1,0 +1,50 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT28: Reports: occupancy report to the guard
+> # EXPECT: With a zone defined and one slot occupied, the report lists the zone and its occupancy and is sent to the guard
+> login admin01 admin-pass1
+
+== Welcome Dina Admin (Administrator) ==
+  Review permit applications
+  Review vehicle requests
+  Review violations
+  Suspend or revoke permits
+  Manage parking zones
+  Generate reports
+  Issue guest permits
+  Record offline payments
+> zone Zone_A 4 student Library
+
+== Zone Zone A ==
+  Capacity 4   for STUDENT
+  Near: Library
+> camera 1 1
+
+== Camera update ==
+  Slot Zone A-1 is now occupied
+> report-occupancy
+
+== OCCUPANCY report #1 ==
+  Zone A: 1/4 occupied, 3 free
+
+
+== Report sent ==
+  The occupancy report was sent to guard guard01
+> login guard01 guard-pass1
+
+== Welcome Gamal Guard (Security Guard) ==
+  Scan QR code
+  Authorize entry or exit
+  Register visitor
+  Verify authorized guest
+  Send violation request
+  Record visitor payment
+> report-occupancy
+
+== OCCUPANCY report #2 ==
+  Zone A: 1/4 occupied, 3 free
+
+
+== Report sent ==
+  The occupancy report was sent to guard guard01
+> 

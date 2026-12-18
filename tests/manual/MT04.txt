@@ -1,0 +1,4 @@
+# MT04: UC-01 duplicate username
+# EXPECT: Second registration refused
+register student sara sara-pass1 20240001 abc_1234
+register student sara sara-pass2 20240002 xyz_999

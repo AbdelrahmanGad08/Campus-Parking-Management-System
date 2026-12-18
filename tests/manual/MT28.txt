@@ -1,0 +1,8 @@
+# MT28: Reports: occupancy report to the guard
+# EXPECT: With a zone defined and one slot occupied, the report lists the zone and its occupancy and is sent to the guard
+login admin01 admin-pass1
+zone Zone_A 4 student Library
+camera 1 1
+report-occupancy
+login guard01 guard-pass1
+report-occupancy

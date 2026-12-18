@@ -1,0 +1,12 @@
+# MT24: UC-09 fine cannot be paid in cash in the app
+# EXPECT: Cash payment refused
+register student sara sara-pass1 20240001 abc_1234
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+login guard01 guard-pass1
+violation-report abc_1234 Blocking_gate
+login admin01 admin-pass1
+violation-review 1 approve 100
+login sara sara-pass1
+violation-pay cash

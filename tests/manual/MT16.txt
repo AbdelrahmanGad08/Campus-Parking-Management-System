@@ -1,0 +1,9 @@
+# MT16: UC-05/06 visitor stays 24 and 25 min
+# EXPECT: 24 min = 30 EGP, 25 min = 45 EGP (Phase 1 rule)
+login guard01 guard-pass1
+visitor-enter 29001011234567 VIS_100
+wait 24
+visitor-leave 1 cash
+visitor-enter 29001011234568 VIS_200
+wait 25
+visitor-leave 2 cash

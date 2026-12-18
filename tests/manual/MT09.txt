@@ -1,0 +1,14 @@
+# MT09: UC-03 enter with QR near the gate
+# EXPECT: QR sent, guard scan lets the car in, free-slot counter drops by 1
+register student sara sara-pass1 20240001 abc_1234
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+apply semester
+login admin01 admin-pass1
+review-permit sara
+login sara sara-pass1
+pay-permit fawry
+qr 100
+login guard01 guard-pass1
+scan sara

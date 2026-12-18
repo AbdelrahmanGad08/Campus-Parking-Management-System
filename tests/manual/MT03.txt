@@ -1,0 +1,4 @@
+# MT03: UC-01 weak password
+# EXPECT: Registration refused (password too short / needs a letter and a digit)
+register student weak abc 20240001 abc_1234
+register student weak2 onlyletters 20240001 abc_1234

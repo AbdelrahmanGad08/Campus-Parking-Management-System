@@ -1,0 +1,83 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT22: UC-08/09 violation rejected by admin
+> # EXPECT: No fine; the driver has nothing to pay
+> register student sara sara-pass1 20240001 abc_1234
+
+== Account created ==
+  Student: sara (university ID 20240001)
+  Username: sara   Status: ACTIVE
+  Vehicles: ABC 1234 [PENDING]
+> login admin01 admin-pass1
+
+== Welcome Dina Admin (Administrator) ==
+  Review permit applications
+  Review vehicle requests
+  Review violations
+  Suspend or revoke permits
+  Manage parking zones
+  Generate reports
+  Issue guest permits
+  Record offline payments
+> decide-car sara accept
+
+== Car decision ==
+  ABC 1234 -> APPROVED
+> login sara sara-pass1
+
+== Welcome sara (Student) ==
+  Register vehicle
+  Apply for permit
+  Renew permit
+  View free slots
+  Show my QR code
+  View violations
+  View notifications
+> login guard01 guard-pass1
+
+== Welcome Gamal Guard (Security Guard) ==
+  Scan QR code
+  Authorize entry or exit
+  Register visitor
+  Verify authorized guest
+  Send violation request
+  Record visitor payment
+> violation-report abc_1234 Blocking_gate
+
+== Violation request #1 ==
+  Car: ABC 1234 (sara)
+  Time: 2026-12-17 15:19:00
+  What happened: Blocking_gate
+  Camera proof: cam1.mp4
+  past violations: no
+> login admin01 admin-pass1
+
+== Welcome Dina Admin (Administrator) ==
+  Review permit applications
+  Review vehicle requests
+  Review violations
+  Suspend or revoke permits
+  Manage parking zones
+  Generate reports
+  Issue guest permits
+  Record offline payments
+> violation-review 1 decline
+
+== Pending violations ==
+  #1 ABC 1234: Blocking_gate (past violations: no)
+
+== Violation #1 ==
+  REJECTED   fine 0 EGP
+> login sara sara-pass1
+
+== Welcome sara (Student) ==
+  Register vehicle
+  Apply for permit
+  Renew permit
+  View free slots
+  Show my QR code
+  View violations
+  View notifications
+> violation-pay card
+  nothing to pay
+> 

@@ -1,0 +1,46 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT18: UC-07 authorized guest: enter and exit
+> # EXPECT: Admin issues permit, guard admits the guest with the right plate and lets them leave
+> login admin01 admin-pass1
+
+== Welcome Dina Admin (Administrator) ==
+  Review permit applications
+  Review vehicle requests
+  Review violations
+  Suspend or revoke permits
+  Manage parking zones
+  Generate reports
+  Issue guest permits
+  Record offline payments
+> guest-issue Kareem_Adel 29001011234567 Building_works
+
+== Guest permit 2040372742 ==
+  Kareem Adel   reason: Building works
+  Valid until 2027-02-15   vehicles: 1
+  guest ready
+> guest-send
+
+== Guest sent ==
+  Kareem Adel is now on the list of guard guard01
+> login guard01 guard-pass1
+
+== Welcome Gamal Guard (Security Guard) ==
+  Scan QR code
+  Authorize entry or exit
+  Register visitor
+  Verify authorized guest
+  Send violation request
+  Record visitor payment
+> guest-enter 29001011234567 GST_11
+
+== Guest at the gate ==
+  Name: Kareem Adel   National ID: 29001011234567
+  Photo: photo.jpg   Plate: GST 11
+  OPEN   free slots now: 4
+> guest-exit 29001011234567 GST_11
+
+== Guest leaves ==
+  Kareem Adel   Plate: GST 11
+  free slots now: 5
+> 

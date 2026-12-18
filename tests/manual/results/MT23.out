@@ -1,0 +1,16 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT23: UC-08 violation for a plate that is not registered
+> # EXPECT: Report refused
+> login guard01 guard-pass1
+
+== Welcome Gamal Guard (Security Guard) ==
+  Scan QR code
+  Authorize entry or exit
+  Register visitor
+  Verify authorized guest
+  Send violation request
+  Record visitor payment
+> violation-report NOP_000 Blocking_gate
+  [!] The car is not a registered driver's car: no request created.
+> 

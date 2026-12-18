@@ -1,0 +1,7 @@
+# MT11: UC-03 QR without an active permit
+# EXPECT: No QR is generated
+register student sara sara-pass1 20240001 abc_1234
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+qr 100

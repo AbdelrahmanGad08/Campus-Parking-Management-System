@@ -1,0 +1,16 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT20: UC-07 unknown guest at the gate
+> # EXPECT: Guard cannot admit a national ID that has no permit
+> login guard01 guard-pass1
+
+== Welcome Gamal Guard (Security Guard) ==
+  Scan QR code
+  Authorize entry or exit
+  Register visitor
+  Verify authorized guest
+  Send violation request
+  Record visitor payment
+> guest-enter 29009999999999 GST_11
+  [!] No authorization was sent for this ID.
+> 

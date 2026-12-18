@@ -1,0 +1,4 @@
+# MT20: UC-07 unknown guest at the gate
+# EXPECT: Guard cannot admit a national ID that has no permit
+login guard01 guard-pass1
+guest-enter 29009999999999 GST_11

@@ -1,0 +1,23 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT06: UC-02 apply before the car is approved
+> # EXPECT: Application refused until the car is approved
+> register student sara sara-pass1 20240001 abc_1234
+
+== Account created ==
+  Student: sara (university ID 20240001)
+  Username: sara   Status: ACTIVE
+  Vehicles: ABC 1234 [PENDING]
+> login sara sara-pass1
+
+== Welcome sara (Student) ==
+  Register vehicle
+  Apply for permit
+  Renew permit
+  View free slots
+  Show my QR code
+  View violations
+  View notifications
+> apply semester
+  [!] register a vehicle and wait for approval first
+> 

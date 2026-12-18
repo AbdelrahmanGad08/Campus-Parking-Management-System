@@ -1,0 +1,95 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT21: UC-08/09 violation: report, approve, pay by card
+> # EXPECT: Violation reported, admin approves with a 200 EGP fine, driver pays by card, status PAID
+> register student sara sara-pass1 20240001 abc_1234
+
+== Account created ==
+  Student: sara (university ID 20240001)
+  Username: sara   Status: ACTIVE
+  Vehicles: ABC 1234 [PENDING]
+> login admin01 admin-pass1
+
+== Welcome Dina Admin (Administrator) ==
+  Review permit applications
+  Review vehicle requests
+  Review violations
+  Suspend or revoke permits
+  Manage parking zones
+  Generate reports
+  Issue guest permits
+  Record offline payments
+> decide-car sara accept
+
+== Car decision ==
+  ABC 1234 -> APPROVED
+> login sara sara-pass1
+
+== Welcome sara (Student) ==
+  Register vehicle
+  Apply for permit
+  Renew permit
+  View free slots
+  Show my QR code
+  View violations
+  View notifications
+> login guard01 guard-pass1
+
+== Welcome Gamal Guard (Security Guard) ==
+  Scan QR code
+  Authorize entry or exit
+  Register visitor
+  Verify authorized guest
+  Send violation request
+  Record visitor payment
+> violation-report abc_1234 Parked_in_a_no_parking_area
+
+== Violation request #1 ==
+  Car: ABC 1234 (sara)
+  Time: 2026-12-17 15:18:59
+  What happened: Parked_in_a_no_parking_area
+  Camera proof: cam1.mp4
+  past violations: no
+> login admin01 admin-pass1
+
+== Welcome Dina Admin (Administrator) ==
+  Review permit applications
+  Review vehicle requests
+  Review violations
+  Suspend or revoke permits
+  Manage parking zones
+  Generate reports
+  Issue guest permits
+  Record offline payments
+> violation-list
+
+== Pending violations ==
+  #1 ABC 1234: Parked_in_a_no_parking_area (past violations: no)
+  1 pending
+  [1] #1 Parked_in_a_no_parking_area
+> violation-review 1 approve 200
+
+== Pending violations ==
+  #1 ABC 1234: Parked_in_a_no_parking_area (past violations: no)
+
+== Violation #1 ==
+  APPROVED   fine 200 EGP
+> login sara sara-pass1
+
+== Welcome sara (Student) ==
+  Register vehicle
+  Apply for permit
+  Renew permit
+  View free slots
+  Show my QR code
+  View violations
+  View notifications
+> notifications
+  2 unread of 2
+  - Your car ABC 1234 was accepted.
+  - Violation #1: Parked_in_a_no_parking_area (2026-12-17), fine 200 EGP
+> violation-pay card
+
+== Violation #1 ==
+  PAID   fine 200 EGP
+> 

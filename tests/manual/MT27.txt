@@ -1,0 +1,16 @@
+# MT27: Permit suspended by admin
+# EXPECT: Student gets a notification and no QR is issued while suspended
+register student sara sara-pass1 20240001 abc_1234
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+apply semester
+login admin01 admin-pass1
+review-permit sara
+login sara sara-pass1
+pay-permit fawry
+login admin01 admin-pass1
+suspend sara
+login sara sara-pass1
+notifications
+qr 100

@@ -1,0 +1,8 @@
+# MT18: UC-07 authorized guest: enter and exit
+# EXPECT: Admin issues permit, guard admits the guest with the right plate and lets them leave
+login admin01 admin-pass1
+guest-issue Kareem_Adel 29001011234567 Building_works
+guest-send
+login guard01 guard-pass1
+guest-enter 29001011234567 GST_11
+guest-exit 29001011234567 GST_11

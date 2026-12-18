@@ -1,0 +1,13 @@
+# MT26: Zones: free slots and the reserved slots rule
+# EXPECT: Student sees fewer free slots than the zone has when buildings are near (2 slots kept for professors); camera marks a slot occupied
+register student sara sara-pass1 20240001 abc_1234
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+login admin01 admin-pass1
+zone Zone_A 4 student Library
+login sara sara-pass1
+free-slots
+closest Library
+camera 1 1
+free-slots

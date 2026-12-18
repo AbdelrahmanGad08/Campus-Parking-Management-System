@@ -1,0 +1,14 @@
+# MT25: Staff action after logging out
+# EXPECT: Admin logs out, then creating a zone and reviewing a permit are both refused; after logging in again both work
+register student sara sara-pass1 20240001 abc_1234
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+apply semester
+login admin01 admin-pass1
+logout admin01
+zone Zone_A 4 student Library
+review-permit sara
+login admin01 admin-pass1
+zone Zone_A 4 student Library
+review-permit sara

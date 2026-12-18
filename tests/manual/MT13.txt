@@ -1,0 +1,11 @@
+# MT13: UC-04 second car, then a third
+# EXPECT: Second car accepted by admin; a third request is refused (maximum 2)
+register student sara sara-pass1 20240001 abc_1234
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+second-car KLM_55
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+second-car QQQ_77

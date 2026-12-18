@@ -1,0 +1,12 @@
+# MT22: UC-08/09 violation rejected by admin
+# EXPECT: No fine; the driver has nothing to pay
+register student sara sara-pass1 20240001 abc_1234
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+login guard01 guard-pass1
+violation-report abc_1234 Blocking_gate
+login admin01 admin-pass1
+violation-review 1 decline
+login sara sara-pass1
+violation-pay card

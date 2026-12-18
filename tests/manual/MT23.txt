@@ -1,0 +1,4 @@
+# MT23: UC-08 violation for a plate that is not registered
+# EXPECT: Report refused
+login guard01 guard-pass1
+violation-report NOP_000 Blocking_gate

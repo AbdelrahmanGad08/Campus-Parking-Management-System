@@ -1,0 +1,12 @@
+# MT10: UC-03 QR requested too far from the gate
+# EXPECT: QR refused (more than 200 m)
+register student sara sara-pass1 20240001 abc_1234
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+apply semester
+login admin01 admin-pass1
+review-permit sara
+login sara sara-pass1
+pay-permit fawry
+qr 500

@@ -1,0 +1,5 @@
+# MT17: UC-05 staff action without logging in
+# EXPECT: Visitor entry is refused when the guard has not logged in; after login it works
+visitor-enter 29001011234567 VIS_100
+login guard01 guard-pass1
+visitor-enter 29001011234567 VIS_100

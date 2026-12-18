@@ -1,0 +1,8 @@
+# MT29: Audit log: admin sees it
+# EXPECT: Admin sees an entry for the decision taken (car accepted). Logins are not audited, by design: decisions and manual gate actions are
+register student sara sara-pass1 20240001 abc_1234
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+login admin01 admin-pass1
+audit

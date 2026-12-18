@@ -1,0 +1,21 @@
+Campus Parking console. Type 'help'. Staff: admin01/admin-pass1, guard01/guard-pass1.
+University records: students 20240001, 20240002; professor P-7788.
+> # MT17: UC-05 staff action without logging in
+> # EXPECT: Visitor entry is refused when the guard has not logged in; after login it works
+> visitor-enter 29001011234567 VIS_100
+  [!] please log in first
+> login guard01 guard-pass1
+
+== Welcome Gamal Guard (Security Guard) ==
+  Scan QR code
+  Authorize entry or exit
+  Register visitor
+  Verify authorized guest
+  Send violation request
+  Record visitor payment
+> visitor-enter 29001011234567 VIS_100
+
+== Visitor ticket printed ==
+  Code 941632251E0B   plate VIS 100   passengers 0
+  session #1 opened
+> 

@@ -1,0 +1,14 @@
+# MT21: UC-08/09 violation: report, approve, pay by card
+# EXPECT: Violation reported, admin approves with a 200 EGP fine, driver pays by card, status PAID
+register student sara sara-pass1 20240001 abc_1234
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+login guard01 guard-pass1
+violation-report abc_1234 Parked_in_a_no_parking_area
+login admin01 admin-pass1
+violation-list
+violation-review 1 approve 200
+login sara sara-pass1
+notifications
+violation-pay card

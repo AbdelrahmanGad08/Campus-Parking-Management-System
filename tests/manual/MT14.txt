@@ -1,0 +1,6 @@
+# MT14: UC-05/06 visitor stays 14 min
+# EXPECT: Leaves free (first 15 minutes)
+login guard01 guard-pass1
+visitor-enter 29001011234567 VIS_100
+wait 14
+visitor-leave 1 cash

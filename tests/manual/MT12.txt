@@ -1,0 +1,15 @@
+# MT12: UC-03 same QR scanned twice
+# EXPECT: Second scan refused (code is single-use)
+register student sara sara-pass1 20240001 abc_1234
+login admin01 admin-pass1
+decide-car sara accept
+login sara sara-pass1
+apply semester
+login admin01 admin-pass1
+review-permit sara
+login sara sara-pass1
+pay-permit fawry
+qr 100
+login guard01 guard-pass1
+scan sara
+scan sara

@@ -1,0 +1,5 @@
+# MT06: UC-02 apply before the car is approved
+# EXPECT: Application refused until the car is approved
+register student sara sara-pass1 20240001 abc_1234
+login sara sara-pass1
+apply semester
