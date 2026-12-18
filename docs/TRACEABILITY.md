@@ -57,7 +57,7 @@ Not planned: real GPS, real cameras, the real Paymob, Fawry and wallet services 
 
 ## Status after point 2
 
-All rows above are now **Done** and covered by checks in `tests/point2_account_tests.cpp` and `tests/point2_space_tests.cpp`,
+All rows above are now **Done** and covered by checks in `tests/automated/point2_account_tests.cpp` and `tests/automated/point2_space_tests.cpp`,
 except these, which are simulated on purpose:
 
 | FR | What is simulated |
@@ -89,7 +89,7 @@ Design decisions not stated in Phase 1 (marked `DESIGN DECISION` in the code):
 
 | Need | Where | Check |
 |---|---|---|
-| 36 acceptance tests from Section 10 | `tests/point5_acceptance_tests.cpp`, `docs/ACCEPTANCE_TESTS.md` | AT-01 to AT-36 (120 checks) |
+| 36 acceptance tests from Section 10 | `tests/automated/point5_acceptance_tests.cpp`, `docs/ACCEPTANCE_TESTS.md` | AT-01 to AT-36 (120 checks) |
 | Plan and rules that disagree | AT-16, AT-17, AT-25 | GAP lines, team decision |
 
 ## Status after point 6
@@ -102,6 +102,6 @@ Design decisions not stated in Phase 1 (marked `DESIGN DECISION` in the code):
 
 | Need | Where | Check |
 |---|---|---|
-| Back end (JSON API, sessions, roles) | `src/app.cpp`, `src/http.cpp`, `src/json.cpp`, `server.cpp` | `tests/point7_web_tests.cpp` (140 checks) |
-| Front end (login, driver, admin, guard) | `web/index.html`, `web/app.js`, `web/style.css` | `tests/web/e2e_browser.js` (21 steps, headless Chrome) |
+| Back end (JSON API, sessions, roles) | `src/app.cpp`, `src/http.cpp`, `src/json.cpp`, `server.cpp` | `tests/automated/point7_web_tests.cpp` (140 checks) |
+| Front end (login, driver, admin, guard) | `web/index.html`, `web/app.js`, `web/style.css` | `tests/automated/web/e2e_browser.js` (21 steps, headless Chrome) |
 | University records from a CSV file | `data/university.csv`, `InMemoryUniversityDatabase::loadCsv` | U1–U14 |

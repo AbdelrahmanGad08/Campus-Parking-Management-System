@@ -1,6 +1,6 @@
 # Acceptance tests (Point 5)
 
-Source: Phase 2, "Section 10: Acceptance Tests Plan" (AT-01 to AT-36). The tests are in `tests/point5_acceptance_tests.cpp` and use the plan's own data (Sara Ahmed 20251001, Youssef Adel 20251002, Dr. Omar Khaled 30001001, Zone A, the visitor and guest IDs).
+Source: Phase 2, "Section 10: Acceptance Tests Plan" (AT-01 to AT-36). The tests are in `tests/automated/point5_acceptance_tests.cpp` and use the plan's own data (Sara Ahmed 20251001, Youssef Adel 20251002, Dr. Omar Khaled 30001001, Zone A, the visitor and guest IDs).
 Run: `make check` (or `./build/point5_acceptance_tests`, or `ctest`). Result: **120 checks pass, 0 fail, 3 GAP lines**.
 
 The project uses a small hand-written `CHECK` macro because GoogleTest is not installed here. The brief allows unittest, pytest or JUnit; the tests are in C++ to match the code. They can be moved to GoogleTest later: each `tryRun` block is one `TEST`.

@@ -60,9 +60,9 @@ Wrong role gives 403, no token gives 401, unknown path 404, wrong method 405, ba
 
 ## Tests
 
-- `tests/point7_web_tests.cpp`: 140 checks (JSON, HTTP head, every role, bad input, lockout, full permit-to-scan flow, expiry, restart, static files, real socket).
-- `tests/web/e2e_browser.js`: headless Chrome drives the real page through all three roles. Needs Chrome and Node, and a fresh database:
-  `CAMPUS_UNIVERSITY=demo CAMPUS_DB=/tmp/e2e.db CAMPUS_PORT=8099 ./campus_server &` then `CAMPUS_URL=http://127.0.0.1:8099 node tests/web/e2e_browser.js`.
+- `tests/automated/point7_web_tests.cpp`: 140 checks (JSON, HTTP head, every role, bad input, lockout, full permit-to-scan flow, expiry, restart, static files, real socket).
+- `tests/automated/web/e2e_browser.js`: headless Chrome drives the real page through all three roles. Needs Chrome and Node, and a fresh database:
+  `CAMPUS_UNIVERSITY=demo CAMPUS_DB=/tmp/e2e.db CAMPUS_PORT=8099 ./campus_server &` then `CAMPUS_URL=http://127.0.0.1:8099 node tests/automated/web/e2e_browser.js`.
 
 ## Limits (be honest in the demo)
 
@@ -134,14 +134,14 @@ The guard's Gate tab has two boxes. Neither one needs a username.
 - A look-up only reads. It does not use up the code. The gate is opened or refused when the guard presses **Accept** or **Decline** (`POST /api/guard/scan`), which is where the one-use rule is applied.
 - An unknown code or guest gives HTTP 400 with a plain message. Only the guard role may call these routes (401 without a login, 403 for other roles).
 - The old "Scan a QR code" form (username, code, decision) is replaced by the first box. "Manual entry or exit (scanner broken)" is unchanged.
-- Tests: `GL1`-`GL10` in `tests/point7_web_tests.cpp`; the browser test types a code into the box, checks name, ID and ACTIVE, then lets the driver in.
+- Tests: `GL1`-`GL10` in `tests/automated/point7_web_tests.cpp`; the browser test types a code into the box, checks name, ID and ACTIVE, then lets the driver in.
 
 ### Manual entry and guest entry (same check-then-decide way)
 
 - **Manual entry or exit (scanner broken):** the guard types the username and the university ID and presses Check (`POST /api/guard/manual-lookup`). If they belong to the same driver he sees the driver and the permit; if not, he gets "the username and the university ID do not match". Then he picks entry or exit and presses **Accept** (`POST /api/guard/manual-entry`, which also needs `university_id` and checks it again) or **Decline** (nothing is recorded).
 - **Authorized guest:** Check with the permit number or national ID, read the guest and the permit, then type the car plate, pick entry or exit and press **Accept** (`/api/guard/guests/enter` or `/exit`) or **Decline**. A guest with no active permit shows a red note and no Accept button.
 - The separate "Guests" tab (one form for entry, one for exit) was removed; the guard now has 4 tabs: Gate, Visitors, Violations, Cameras.
-- Tests: `GL11`-`GL15` in `tests/point7_web_tests.cpp`; the browser test covers both flows.
+- Tests: `GL11`-`GL15` in `tests/automated/point7_web_tests.cpp`; the browser test covers both flows.
 
 ### Permit not active
 
@@ -167,13 +167,13 @@ In "Manual entry or exit (scanner broken)" the first box takes the **username or
 ## Look and feel (design pass)
 
 - **Readability:** body text is 17 px with darker grey for secondary text; card titles are larger serif headings with a gold underline; labels, table headings and buttons are bold. Important words (permit number, status, amount, date, plate) are set in bold navy (`key()` in `app.js`); warnings are bold with a coloured left bar.
-- **Gate QR page:** the code is shown as a scannable QR picture, with a large "Entry code" or "Exit code" tag and the code text under it. The picture is drawn by a small encoder inside `app.js` (`qrMatrix`, byte mode, error correction M, up to 84 characters). `tests/web/qr_check.sh` decodes 71 generated codes with OpenCV (needs `python3` with `cv2`).
+- **Gate QR page:** the code is shown as a scannable QR picture, with a large "Entry code" or "Exit code" tag and the code text under it. The picture is drawn by a small encoder inside `app.js` (`qrMatrix`, byte mode, error correction M, up to 84 characters). `tests/automated/web/qr_check.sh` decodes 71 generated codes with OpenCV (needs `python3` with `cv2`).
 - **Guard results:** a green or red answer banner comes first ("Code is valid, permit is active", "Code already used", "Permit is not active"), then the details; the driver's name is the largest line.
 - **Stat tiles** on My account (permit, cars, fines, inside campus) and on the admin Pending tab (what needs attention). **Zones** tab lists each zone with a fill bar.
 - **Empty states** say what is missing and what to do. Tabs have icons, scroll sideways and stay in view. A thin bar at the top shows while the server is answering. Duplicate pop-ups are not shown twice.
 - **Phones:** tables become stacks of small cards (each value shows its column name); the header shows initials instead of the full name; buttons are at least 40 px high on touch screens; no sideways page scrolling.
 - Motion respects "reduce motion". No inline styles or scripts are used (the page policy stays `default-src 'self'`); the zone bar width is set from script.
-- `tests/web/tour.js` takes a screenshot of every tab of every role at desktop and phone width, for a visual review.
+- `tests/automated/web/tour.js` takes a screenshot of every tab of every role at desktop and phone width, for a visual review.
 
 ## Dark mode and installable app (v35)
 
@@ -202,4 +202,4 @@ Tests: PL1–PL15 in `point7_web_tests`.
 No refresh is needed for the numbers that change by themselves. A small helper `live()` in `web/app.js` re-reads the server every 3 s while the part of the page is on screen (it pauses when the browser tab is hidden and stops when the part is gone).
 - Free slots: the bar at the top, the driver's "Free slots for me" list (now shown as soon as the tab opens, no button) and the admin's Zones meters.
 - Visitors: the guard's list (minutes and fee) and the open "Visitor leaves" result (time inside and fee to pay), so the amount taken is the current one.
-- Limit: minutes come from the server, so the counter moves when the server's minute changes (checked every 3 s). Tested in `tests/web/e2e_browser.js` ("live:" checks).
+- Limit: minutes come from the server, so the counter moves when the server's minute changes (checked every 3 s). Tested in `tests/automated/web/e2e_browser.js` ("live:" checks).

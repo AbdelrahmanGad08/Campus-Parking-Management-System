@@ -76,7 +76,7 @@ These are additions made while implementing. Phase 3 asks for a refined design, 
 The code was reviewed against the C++ Core Guidelines, error-handling, security-review, hexagonal-architecture,
 codebase-design and code-review (Fowler smells) checklists, then fixed. Nine problems were found. Five were first
 reproduced with a failing check (9 checks failed before the fixes, all pass now); the others were found by reading the
-code and are covered by published test vectors and compiler warnings (`tests/point1_regression.cpp`):
+code and are covered by published test vectors and compiler warnings (`tests/automated/point1_regression.cpp`):
 
 | Found | Fix |
 |---|---|
@@ -97,15 +97,15 @@ members; no login lockout and no username/phone format rules, because Phase 1 as
 
 ## 6b. Security additions
 
-Password policy, login lockout, session timeout, QR expiry/ownership, and a wider audit log were added after a security review of Phase 1 and 2. See `docs/SECURITY.md` (threat table, tests, and what is still open). Tests: `tests/security_tests.cpp`, `tests/security_qr_audit_tests.cpp`.
+Password policy, login lockout, session timeout, QR expiry/ownership, and a wider audit log were added after a security review of Phase 1 and 2. See `docs/SECURITY.md` (threat table, tests, and what is still open). Tests: `tests/automated/security_tests.cpp`, `tests/automated/security_qr_audit_tests.cpp`.
 
 ## 6c. Point 2: core features
 
-Account, permit, space and violation features from Phase 1, traced one by one in `docs/TRACEABILITY.md`. New controllers: `VehicleController` (second car), `ParkingController` (zones, free slots, closest slot, camera data, reports), `GuestController` (authorized guests). Also: notifications (read/unread, expiring permit, suspend/revoke), in-person permits, payment methods, and driver details shown to the guard. Tests: `tests/point2_account_tests.cpp`, `tests/point2_space_tests.cpp`.
+Account, permit, space and violation features from Phase 1, traced one by one in `docs/TRACEABILITY.md`. New controllers: `VehicleController` (second car), `ParkingController` (zones, free slots, closest slot, camera data, reports), `GuestController` (authorized guests). Also: notifications (read/unread, expiring permit, suspend/revoke), in-person permits, payment methods, and driver details shown to the guard. Tests: `tests/automated/point2_account_tests.cpp`, `tests/automated/point2_space_tests.cpp`.
 
 ## 6d. Point 3: data management
 
-Data is saved in one local SQLite file (`include/campus/storage.h`, `src/storage.cpp`). `CampusStore` is the interface and `SqliteCampusStore` the adapter, so a JSON or CSV store could replace it without touching the model. Saving runs in one transaction (all or nothing). Passwords are saved only as hashes, the file is created owner-only (0600), every query uses bound values (no SQL built from text) and impossible values in a damaged file are refused with `StorageError`. Details, tables and limits: `docs/DATA.md`. Tests: `tests/point3_storage_tests.cpp` (31 checks).
+Data is saved in one local SQLite file (`include/campus/storage.h`, `src/storage.cpp`). `CampusStore` is the interface and `SqliteCampusStore` the adapter, so a JSON or CSV store could replace it without touching the model. Saving runs in one transaction (all or nothing). Passwords are saved only as hashes, the file is created owner-only (0600), every query uses bound values (no SQL built from text) and impossible values in a damaged file are refused with `StorageError`. Details, tables and limits: `docs/DATA.md`. Tests: `tests/automated/point3_storage_tests.cpp` (31 checks).
 
 ## 6e. Point 4: manual testing
 
@@ -117,11 +117,11 @@ Phase 1 gives no permit prices or permit lengths. `include/campus/config.h` hold
 
 ## 8. Not in this requirement
 
-Requirement 5 (manual tests and the full automated test suite; `tests/point1_regression.cpp` is only the guard for the fixes above) and 6 (code quality review) build on this structure.
+Requirement 5 (manual tests and the full automated test suite; `tests/automated/point1_regression.cpp` is only the guard for the fixes above) and 6 (code quality review) build on this structure.
 
 ## Acceptance tests
 
-`tests/point5_acceptance_tests.cpp` runs AT-01 to AT-36 of the Phase 2 plan with the plan's own data (120 checks). Three places where the plan and the Phase 1 rules disagree are listed as GAP lines, not hidden. See `docs/ACCEPTANCE_TESTS.md`.
+`tests/automated/point5_acceptance_tests.cpp` runs AT-01 to AT-36 of the Phase 2 plan with the plan's own data (120 checks). Three places where the plan and the Phase 1 rules disagree are listed as GAP lines, not hidden. See `docs/ACCEPTANCE_TESTS.md`.
 
 ## Code quality
 

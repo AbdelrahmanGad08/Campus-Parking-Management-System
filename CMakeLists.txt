@@ -28,7 +28,7 @@ target_link_libraries(campus_cli PRIVATE campus)
 
 enable_testing()
 foreach(test_name point1_regression security_tests security_qr_audit_tests point2_account_tests point2_space_tests point3_storage_tests point5_acceptance_tests point7_web_tests)
-  add_executable(${test_name} tests/${test_name}.cpp)
+  add_executable(${test_name} tests/automated/${test_name}.cpp)
   target_link_libraries(${test_name} PRIVATE campus)
   target_compile_options(${test_name} PRIVATE -Wall -Wextra -Wpedantic -Wshadow -Wconversion)
   add_test(NAME ${test_name} COMMAND ${test_name} WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})

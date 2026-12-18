@@ -39,7 +39,7 @@ check: $(TESTS:%=build/%)
 build/%: build/%.o $(OBJ)
 	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDLIBS)
 
-build/%.o: tests/%.cpp | build
+build/%.o: tests/automated/%.cpp | build
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 -include $(wildcard build/*.d)

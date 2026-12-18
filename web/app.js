@@ -91,7 +91,7 @@ const clearToasts = () => clear($('#toasts'));
 // ---- QR encoder begin ----
 // A small QR Code generator (byte mode, error correction M, versions 1 to 5, so up to 84 characters).
 // It follows ISO/IEC 18004 and returns the modules as an array of rows of true/false.
-// tests/web/qr_check.sh decodes what it draws with OpenCV to prove the codes can be scanned.
+// tests/automated/web/qr_check.sh decodes what it draws with OpenCV to prove the codes can be scanned.
 function qrMatrix(text) {
   const bytes = [...new TextEncoder().encode(text)];
   // per version: [data codewords, EC codewords per block, blocks, alignment centre (0 = none)]
